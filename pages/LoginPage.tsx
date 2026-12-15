@@ -164,11 +164,11 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
         }`}
       >
         {/* Cabeçalho: Card da Logo + Faixada com o nome do laboratório */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-4 w-full max-w-md md:max-w-[540px]">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-3.5 md:gap-4 w-full max-w-md md:max-w-[540px]">
           {/* Card 1: Logo */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="cursor-default rounded-[26px] md:rounded-[22px] shadow-[0_20px_50px_rgba(0,33,71,0.22)] border border-white transform hover:scale-105 transition-all duration-500 overflow-hidden w-32 h-32 md:w-24 md:h-24 shrink-0 flex items-center justify-center bg-white/95 backdrop-blur-md p-3 md:p-2.5"
+            className="cursor-default rounded-[28px] md:rounded-[28px] shadow-[0_20px_50px_rgba(0,33,71,0.22)] border border-white transform hover:scale-105 transition-all duration-500 overflow-hidden w-36 h-36 md:w-36 md:h-36 shrink-0 flex items-center justify-center bg-white/95 backdrop-blur-md p-2.5 md:p-2.5"
           >
             <img
               src={appLogo || '/assets/logo-uarini.png'}
@@ -180,14 +180,14 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           {/* Faixada com o nome do laboratório */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="cursor-default bg-gradient-to-r from-[#002147]/95 via-[#003366]/95 to-[#002147]/95 backdrop-blur-md px-6 py-3 md:px-6 md:py-3.5 rounded-2xl shadow-[0_20px_45px_rgba(0,33,71,0.3)] border border-white/40 text-center md:text-left w-full md:flex-1"
+            className="cursor-default bg-gradient-to-r from-[#002147]/95 via-[#003366]/95 to-[#002147]/95 backdrop-blur-md px-5 py-2.5 md:px-6 md:py-2.5 rounded-2xl shadow-[0_18px_40px_rgba(0,33,71,0.28)] border border-white/40 text-center flex flex-col items-center justify-center w-full md:w-auto"
           >
-            <h1 className="text-xl md:text-2xl font-black text-white leading-tight tracking-tight drop-shadow">
+            <h1 className="text-base md:text-lg font-black text-white leading-tight tracking-tight drop-shadow">
               Laboratório Municipal de Uarini
             </h1>
-            <div className="inline-flex items-center justify-center gap-2 mt-1.5 bg-white/10 px-3.5 py-1 rounded-full border border-white/15">
+            <div className="inline-flex items-center justify-center gap-2 mt-1 bg-white/10 px-3 py-0.5 rounded-full border border-white/15">
               <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
-              <p className="text-[9px] md:text-[10px] text-[#4ade80] font-black uppercase tracking-[0.26em]">Análises Clínicas</p>
+              <p className="text-[8px] md:text-[9px] text-[#4ade80] font-black uppercase tracking-[0.24em] text-center">Análises Clínicas</p>
               <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
             </div>
           </div>
