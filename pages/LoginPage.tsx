@@ -7,7 +7,10 @@ import { useSettings } from '../contexts/SettingsContext';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import ForgotPasswordModal from '../components/ForgotPasswordModal';
+import IntroPresentation from '../components/IntroPresentation';
 import { maskCPF } from '../services/masks';
+
+let hasPlayedInitialIntro = false;
 
 interface LoginPageProps {
   onLogin: (user: User) => void;
@@ -21,7 +24,20 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   const [showQRModal, setShowQRModal] = useState(false);
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showIntro, setShowIntro] = useState(!hasPlayedInitialIntro);
+  const [replayUnmuted, setReplayUnmuted] = useState(false);
   const qrCardRef = useRef<HTMLDivElement>(null);
+
+  const handleIntroFinish = () => {
+    hasPlayedInitialIntro = true;
+    setShowIntro(false);
+  };
+
+  const handleReplayIntro = () => {
+    if (showIntro || showQRModal || showForgotModal) return;
+    setReplayUnmuted(true);
+    setShowIntro(true);
+  };
 
   // URL para o QR Code (usa a origem atual do app)
   // Configurado para cor branca (ffffff) e fundo azul (1e40af) para combinar com o estilo da imagem
@@ -112,7 +128,17 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] relative overflow-hidden">
+    <div
+      onClick={handleReplayIntro}
+      title={showIntro ? undefined : 'Clique no fundo para rever a apresentação'}
+      className={`min-h-screen flex flex-col bg-[#f8fafc] relative overflow-hidden ${!showIntro ? 'cursor-pointer' : ''}`}
+    >
+      <IntroPresentation
+        isVisible={showIntro}
+        startUnmuted={replayUnmuted}
+        onFinish={handleIntroFinish}
+      />
+
       {/* Background Decorativo Moderno */}
       {/* Top Banner Section: Filling the top of the screen */}
       <div className="w-full bg-gradient-to-br from-[#002147] via-[#002147] to-[#003366] pt-10 pb-20 md:pt-20 md:pb-32 px-4 flex flex-col items-center relative overflow-hidden shadow-2xl">
@@ -125,7 +151,20 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
         <div className="absolute top-[-20%] left-[-10%] w-[80%] md:w-[60%] h-[100%] bg-blue-400/10 blur-[80px] md:blur-[120px] rounded-full"></div>
         <div className="absolute bottom-[-20%] right-[-10%] w-[80%] md:w-[60%] h-[100%] bg-[#22c55e]/10 blur-[80px] md:blur-[120px] rounded-full"></div>
 
-        <div className="relative z-10 flex flex-col items-center">
+        {!showIntro && (
+          <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white/90 px-3.5 py-1.5 rounded-full border border-white/15 text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg">
+            <i className="fas fa-play-circle text-[#22c55e]"></i>
+            <span>Clique no fundo para rever apresentação</span>
+          </div>
+        )}
+
+        <div
+          className={`relative z-10 flex flex-col items-center transition-all duration-700 ease-out ${
+            showIntro
+              ? 'opacity-0 translate-y-6 invisible pointer-events-none'
+              : 'opacity-100 translate-y-0 visible'
+          }`}
+        >
           <div className="rounded-[40px] md:rounded-[60px] shadow-[0_30px_80px_rgba(0,0,0,0.5)] border border-white/30 mb-8 md:mb-12 transform hover:scale-110 transition-all duration-500 overflow-hidden w-48 h-48 md:w-96 md:h-96 flex items-center justify-center bg-white">
             <img
               src={appLogo || '/assets/logo-uarini.png'}
@@ -146,8 +185,17 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
         </div>
       </div>
 
-      <div className="flex-grow flex flex-col items-center p-4 relative z-20 -mt-10 md:-mt-24 pb-12 md:pb-20">
-        <div className="bg-white rounded-[32px] md:rounded-[40px] shadow-[0_40px_80px_-15px_rgba(0,33,71,0.25)] w-full max-w-md p-6 md:p-10 flex flex-col items-center border border-white/80 backdrop-blur-xl relative">
+      <div
+        className={`flex-grow flex flex-col items-center p-4 relative z-20 -mt-10 md:-mt-24 pb-12 md:pb-20 transition-all duration-700 delay-150 ease-out ${
+          showIntro
+            ? 'opacity-0 translate-y-8 invisible pointer-events-none'
+            : 'opacity-100 translate-y-0 visible'
+        }`}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="bg-white rounded-[32px] md:rounded-[40px] shadow-[0_40px_80px_-15px_rgba(0,33,71,0.25)] w-full max-w-md p-6 md:p-10 flex flex-col items-center border border-white/80 backdrop-blur-xl relative cursor-default"
+        >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 md:w-20 h-1 md:h-1.5 bg-gray-100 rounded-full"></div>
 
           <div className="w-full space-y-6">
@@ -260,7 +308,10 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
       {/* QR CODE MODAL - ESTILIZADO CONFORME IMAGEM */}
       {showQRModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-xl animate-in fade-in duration-300">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-xl animate-in fade-in duration-300 cursor-default"
+        >
           <div className="w-full max-w-sm flex flex-col items-center animate-in zoom-in-95 duration-300">
 
 
@@ -340,10 +391,12 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
       {/* MODAL ESQUECEU SENHA */}
       {showForgotModal && (
-        <ForgotPasswordModal
-          role={UserRole.PATIENT}
-          onClose={() => setShowForgotModal(false)}
-        />
+        <div onClick={(e) => e.stopPropagation()} className="cursor-default">
+          <ForgotPasswordModal
+            role={UserRole.PATIENT}
+            onClose={() => setShowForgotModal(false)}
+          />
+        </div>
       )}
     </div>
   );
