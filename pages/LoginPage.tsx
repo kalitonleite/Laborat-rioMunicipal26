@@ -157,88 +157,93 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
       {/* Conteúdo central (Logo, Faixada do Nome e Card de Botões) */}
       <div
-        className={`relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-10 md:py-12 gap-5 md:gap-6 transition-all duration-700 ease-out ${
+        className={`relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-8 md:py-4 gap-4 md:gap-3.5 transition-all duration-700 ease-out ${
           showIntro
             ? 'opacity-0 translate-y-6 invisible pointer-events-none'
             : 'opacity-100 translate-y-0 visible'
         }`}
       >
-        {/* Card 1: Logo */}
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="cursor-default rounded-[28px] md:rounded-[36px] shadow-[0_24px_60px_rgba(0,33,71,0.22)] border border-white transform hover:scale-105 transition-all duration-500 overflow-hidden w-36 h-36 md:w-48 md:h-48 flex items-center justify-center bg-white/95 backdrop-blur-md p-4 md:p-5"
-        >
-          <img
-            src={appLogo || '/assets/logo-uarini.png'}
-            alt="Logo Uarini"
-            className="w-full h-full object-contain"
-          />
-        </div>
+        {/* Cabeçalho: Card da Logo + Faixada com o nome do laboratório */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-4 w-full max-w-md md:max-w-[540px]">
+          {/* Card 1: Logo */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="cursor-default rounded-[26px] md:rounded-[22px] shadow-[0_20px_50px_rgba(0,33,71,0.22)] border border-white transform hover:scale-105 transition-all duration-500 overflow-hidden w-32 h-32 md:w-24 md:h-24 shrink-0 flex items-center justify-center bg-white/95 backdrop-blur-md p-3 md:p-2.5"
+          >
+            <img
+              src={appLogo || '/assets/logo-uarini.png'}
+              alt="Logo Uarini"
+              className="w-full h-full object-contain"
+            />
+          </div>
 
-        {/* Faixada com o nome do laboratório */}
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="cursor-default bg-gradient-to-r from-[#002147]/95 via-[#003366]/95 to-[#002147]/95 backdrop-blur-md px-6 py-3.5 md:px-10 md:py-4 rounded-2xl md:rounded-3xl shadow-[0_20px_45px_rgba(0,33,71,0.3)] border border-white/40 text-center max-w-xl w-full sm:w-auto"
-        >
-          <h1 className="text-xl md:text-3xl font-black text-white leading-tight tracking-tight drop-shadow">
-            Laboratório Municipal de Uarini
-          </h1>
-          <div className="inline-flex items-center justify-center gap-2 mt-1.5 bg-white/10 px-4 py-1 rounded-full border border-white/15">
-            <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
-            <p className="text-[9px] md:text-[11px] text-[#4ade80] font-black uppercase tracking-[0.28em]">Análises Clínicas</p>
-            <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+          {/* Faixada com o nome do laboratório */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="cursor-default bg-gradient-to-r from-[#002147]/95 via-[#003366]/95 to-[#002147]/95 backdrop-blur-md px-6 py-3 md:px-6 md:py-3.5 rounded-2xl shadow-[0_20px_45px_rgba(0,33,71,0.3)] border border-white/40 text-center md:text-left w-full md:flex-1"
+          >
+            <h1 className="text-xl md:text-2xl font-black text-white leading-tight tracking-tight drop-shadow">
+              Laboratório Municipal de Uarini
+            </h1>
+            <div className="inline-flex items-center justify-center gap-2 mt-1.5 bg-white/10 px-3.5 py-1 rounded-full border border-white/15">
+              <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+              <p className="text-[9px] md:text-[10px] text-[#4ade80] font-black uppercase tracking-[0.26em]">Análises Clínicas</p>
+              <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+            </div>
           </div>
         </div>
 
         {/* Card 2: Login e Botões */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className="bg-white/90 rounded-[28px] md:rounded-[36px] shadow-[0_32px_70px_-15px_rgba(0,33,71,0.28)] w-full max-w-md p-6 md:p-9 flex flex-col items-center border border-white backdrop-blur-xl relative cursor-default"
+          className="bg-white/90 rounded-[28px] md:rounded-[30px] shadow-[0_32px_70px_-15px_rgba(0,33,71,0.28)] w-full max-w-md md:max-w-[540px] p-6 md:px-7 md:py-5 flex flex-col items-center border border-white backdrop-blur-xl relative cursor-default"
         >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 md:w-20 h-1 md:h-1.5 bg-gray-100 rounded-full"></div>
 
-          <div className="w-full space-y-6">
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Identificação (CPF ou SUS)</label>
-              <div className="relative group">
-                <i className="fas fa-id-card absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#002147] transition-colors"></i>
-                <input
-                  type="text" placeholder="CPF ou Número SUS"
-                  className="w-full pl-14 pr-4 py-4.5 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-4 focus:ring-[#002147]/5 focus:border-[#002147]/20 outline-none transition-all text-sm font-bold text-slate-700"
-                  value={identification} onChange={(e) => {
-                    const val = e.target.value;
-                    if (/^\d/.test(val) || val === '') {
-                      // Se começar com número, tenta mascarar como CPF/SUS
-                      setIdentification(maskCPF(val));
-                    } else {
-                      setIdentification(val);
-                    }
-                  }}
-                />
+          <div className="w-full space-y-4 md:space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-3">
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Identificação (CPF ou SUS)</label>
+                <div className="relative group">
+                  <i className="fas fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#002147] transition-colors"></i>
+                  <input
+                    type="text" placeholder="CPF ou Número SUS"
+                    className="w-full pl-11 pr-3 py-3.5 md:py-2.5 rounded-2xl border border-gray-100 bg-gray-50/60 focus:bg-white focus:ring-4 focus:ring-[#002147]/5 focus:border-[#002147]/20 outline-none transition-all text-sm font-bold text-slate-700"
+                    value={identification} onChange={(e) => {
+                      const val = e.target.value;
+                      if (/^\d/.test(val) || val === '') {
+                        // Se começar com número, tenta mascarar como CPF/SUS
+                        setIdentification(maskCPF(val));
+                      } else {
+                        setIdentification(val);
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Senha de Acesso</label>
+                <div className="relative group">
+                  <i className="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#002147] transition-colors"></i>
+                  <input
+                    type={showPassword ? "text" : "password"} maxLength={6} placeholder="••••••"
+                    className="w-full pl-11 pr-11 py-3.5 md:py-2.5 rounded-2xl border border-gray-100 bg-gray-50/60 focus:bg-white focus:ring-4 focus:ring-[#002147]/5 focus:border-[#002147]/20 outline-none transition-all text-sm font-bold text-slate-700"
+                    value={password} onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-[#002147] transition-colors"
+                  >
+                    <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-2">Senha de Acesso</label>
-              <div className="relative group">
-                <i className="fas fa-lock absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#002147] transition-colors"></i>
-                <input
-                  type={showPassword ? "text" : "password"} maxLength={6} placeholder="••••••"
-                  className="w-full pl-14 pr-14 py-4.5 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-4 focus:ring-[#002147]/5 focus:border-[#002147]/20 outline-none transition-all text-sm font-bold text-slate-700"
-                  value={password} onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-300 hover:text-[#002147] transition-colors"
-                >
-                  <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between px-2">
-              <label className="flex items-center gap-2.5 text-[11px] text-slate-500 cursor-pointer font-semibold group">
+            <div className="flex items-center justify-between px-1">
+              <label className="flex items-center gap-2 text-[11px] text-slate-500 cursor-pointer font-semibold group">
                 <div className="relative flex items-center">
                   <input type="checkbox" className="peer appearance-none w-4 h-4 rounded border-2 border-gray-200 checked:bg-[#002147] checked:border-[#002147] transition-all cursor-pointer" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
                   <i className="fas fa-check absolute scale-0 peer-checked:scale-100 text-white text-[8px] left-0.5 pointer-events-none transition-transform"></i>
@@ -255,50 +260,47 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
             <button
               onClick={() => handleAuth(UserRole.PATIENT)}
-              className="w-full bg-[#002147] text-white font-extrabold py-5 rounded-2xl shadow-[0_12px_24px_-8px_rgba(0,33,71,0.5)] hover:bg-[#001530] hover:-translate-y-0.5 transition-all mt-4 uppercase tracking-[0.1em] text-xs flex items-center justify-center gap-3 active:scale-95"
+              className="w-full bg-[#002147] text-white font-extrabold py-4 md:py-3.5 rounded-2xl shadow-[0_12px_24px_-8px_rgba(0,33,71,0.5)] hover:bg-[#001530] hover:-translate-y-0.5 transition-all uppercase tracking-[0.1em] text-xs flex items-center justify-center gap-3 active:scale-95"
             >
               Iniciar Sessão
               <i className="fas fa-arrow-right text-[10px]"></i>
             </button>
 
-            <div className="grid grid-cols-2 gap-4 pt-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-2.5 pt-1">
               <button
                 onClick={() => handleAuth(UserRole.RECEPTION)}
-                className="w-full border border-gray-100 bg-white text-[#002147] font-bold py-4 rounded-xl flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest hover:border-[#002147]/20 hover:bg-gray-50 transition-all shadow-sm"
+                className="w-full border border-gray-100 bg-white text-[#002147] font-bold py-3.5 md:py-2.5 px-2 rounded-xl flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider hover:border-[#002147]/20 hover:bg-gray-50 transition-all shadow-sm whitespace-nowrap"
               >
                 <i className="fas fa-id-card-clip"></i> Recepção
               </button>
               <button
                 onClick={() => setShowQRModal(true)}
-                className="w-full border border-gray-100 bg-white text-[#002147] font-bold py-4 rounded-xl flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest hover:border-[#002147]/20 hover:bg-gray-50 transition-all shadow-sm"
+                className="w-full border border-gray-100 bg-white text-[#002147] font-bold py-3.5 md:py-2.5 px-2 rounded-xl flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider hover:border-[#002147]/20 hover:bg-gray-50 transition-all shadow-sm whitespace-nowrap"
               >
                 <i className="fas fa-qrcode"></i> QR CODE
               </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
               <button
                 onClick={() => handleAuth(UserRole.MEDICAL)}
-                className="w-full bg-[#22c55e]/5 text-[#15803d] font-bold py-4 rounded-xl flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest hover:bg-[#22c55e]/10 transition-all border border-[#22c55e]/10"
+                className="w-full bg-[#22c55e]/10 text-[#15803d] font-bold py-3.5 md:py-2.5 px-2 rounded-xl flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider hover:bg-[#22c55e]/20 transition-all border border-[#22c55e]/20 whitespace-nowrap"
               >
                 <i className="fas fa-stethoscope"></i> Médico
               </button>
               <button
                 onClick={() => handleAuth(UserRole.ADMIN)}
-                className="w-full bg-[#eab308]/5 text-[#a16207] font-bold py-4 rounded-xl flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest hover:bg-[#eab308]/10 transition-all border border-[#eab308]/10"
+                className="w-full bg-[#eab308]/10 text-[#a16207] font-bold py-3.5 md:py-2.5 px-2 rounded-xl flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider hover:bg-[#eab308]/20 transition-all border border-[#eab308]/20 whitespace-nowrap"
               >
                 <i className="fas fa-user-shield"></i> Gestor
               </button>
             </div>
           </div>
 
-          <div className="mt-10 pt-8 border-t border-gray-50 w-full text-center">
+          <div className="mt-6 md:mt-4 pt-5 md:pt-3.5 border-t border-gray-100 w-full text-center">
             <p className="text-xs text-slate-500 font-medium">
               Não possui acesso? <button onClick={() => navigate('/register')} className="text-[#002147] font-extrabold hover:text-[#22c55e] transition-colors">Solicitar Registro</button>
             </p>
           </div>
 
-          <div className="mt-8 text-center text-[9px] text-black space-y-1">
+          <div className="mt-4 md:mt-2.5 text-center text-[9px] text-black space-y-0.5">
             <p className="font-medium">Desenvolvedor: Biomédico Kaliton Goncalves Leite</p>
             <p className="font-bold uppercase tracking-widest">2026</p>
           </div>
