@@ -131,7 +131,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
     <div
       onClick={handleReplayIntro}
       title={showIntro ? undefined : 'Clique no fundo para rever a apresentação'}
-      className={`min-h-screen flex flex-col bg-[#f8fafc] relative overflow-hidden ${!showIntro ? 'cursor-pointer' : ''}`}
+      className={`min-h-screen flex flex-col relative overflow-x-hidden ${!showIntro ? 'cursor-pointer' : ''}`}
     >
       <IntroPresentation
         isVisible={showIntro}
@@ -139,62 +139,61 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
         onFinish={handleIntroFinish}
       />
 
-      {/* Background Decorativo Moderno */}
-      {/* Top Banner Section: Filling the top of the screen */}
-      <div className="w-full bg-gradient-to-br from-[#002147] via-[#002147] to-[#003366] pt-10 pb-20 md:pt-20 md:pb-32 px-4 flex flex-col items-center relative overflow-hidden shadow-2xl">
-        {/* Decorative subtle logo background */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          {(appLogo) && <img src={appLogo} className="w-full h-full object-cover blur-3xl scale-150 md:scale-125" alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
-        </div>
-
-        {/* Glow Effects */}
-        <div className="absolute top-[-20%] left-[-10%] w-[80%] md:w-[60%] h-[100%] bg-blue-400/10 blur-[80px] md:blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[80%] md:w-[60%] h-[100%] bg-[#22c55e]/10 blur-[80px] md:blur-[120px] rounded-full"></div>
-
-        {!showIntro && (
-          <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white/90 px-3.5 py-1.5 rounded-full border border-white/15 text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg">
-            <i className="fas fa-play-circle text-[#22c55e]"></i>
-            <span>Clique no fundo para rever apresentação</span>
-          </div>
-        )}
-
-        <div
-          className={`relative z-10 flex flex-col items-center transition-all duration-700 ease-out ${
-            showIntro
-              ? 'opacity-0 translate-y-6 invisible pointer-events-none'
-              : 'opacity-100 translate-y-0 visible'
-          }`}
-        >
-          <div className="rounded-[40px] md:rounded-[60px] shadow-[0_30px_80px_rgba(0,0,0,0.5)] border border-white/30 mb-8 md:mb-12 transform hover:scale-110 transition-all duration-500 overflow-hidden w-48 h-48 md:w-96 md:h-96 flex items-center justify-center bg-white">
-            <img
-              src={appLogo || '/assets/logo-uarini.png'}
-              alt="Logo Uarini"
-              className="w-full h-full object-contain p-6"
-            />
-          </div>
-
-          <h1 className="text-2xl md:text-5xl font-black text-white text-center leading-tight tracking-tighter drop-shadow-2xl px-4 md:px-6">
-            Laboratório Municipal de Uarini
-          </h1>
-
-          <div className="flex items-center justify-center gap-2 md:gap-3 mt-3 md:mt-4 bg-white/5 backdrop-blur-md px-4 md:px-6 py-1.5 md:py-2 rounded-full border border-white/10">
-            <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span>
-            <p className="text-[9px] md:text-xs text-[#22c55e] font-black uppercase tracking-[0.3em] md:tracking-[0.4em]">Análises Clínicas</p>
-            <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span>
-          </div>
-        </div>
+      {/* Imagem de fundo do laboratório (visível após a apresentação) */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <img
+          src="/assets/bg-laboratorio.jpg"
+          alt="Fundo Laboratório Municipal de Uarini"
+          className="w-full h-full object-cover object-center"
+        />
       </div>
 
+      {!showIntro && (
+        <div className="fixed top-4 right-4 md:top-6 md:right-6 z-30 flex items-center gap-2 bg-[#002147]/80 hover:bg-[#002147] backdrop-blur-md text-white px-3.5 py-1.5 rounded-full border border-white/25 text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg">
+          <i className="fas fa-play-circle text-[#4ade80]"></i>
+          <span>Clique no fundo para rever apresentação</span>
+        </div>
+      )}
+
+      {/* Conteúdo central (Logo, Faixada do Nome e Card de Botões) */}
       <div
-        className={`flex-grow flex flex-col items-center p-4 relative z-20 -mt-10 md:-mt-24 pb-12 md:pb-20 transition-all duration-700 delay-150 ease-out ${
+        className={`relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-10 md:py-12 gap-5 md:gap-6 transition-all duration-700 ease-out ${
           showIntro
-            ? 'opacity-0 translate-y-8 invisible pointer-events-none'
+            ? 'opacity-0 translate-y-6 invisible pointer-events-none'
             : 'opacity-100 translate-y-0 visible'
         }`}
       >
+        {/* Card 1: Logo */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className="bg-white rounded-[32px] md:rounded-[40px] shadow-[0_40px_80px_-15px_rgba(0,33,71,0.25)] w-full max-w-md p-6 md:p-10 flex flex-col items-center border border-white/80 backdrop-blur-xl relative cursor-default"
+          className="cursor-default rounded-[28px] md:rounded-[36px] shadow-[0_24px_60px_rgba(0,33,71,0.22)] border border-white transform hover:scale-105 transition-all duration-500 overflow-hidden w-36 h-36 md:w-48 md:h-48 flex items-center justify-center bg-white/95 backdrop-blur-md p-4 md:p-5"
+        >
+          <img
+            src={appLogo || '/assets/logo-uarini.png'}
+            alt="Logo Uarini"
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        {/* Faixada com o nome do laboratório */}
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="cursor-default bg-gradient-to-r from-[#002147]/95 via-[#003366]/95 to-[#002147]/95 backdrop-blur-md px-6 py-3.5 md:px-10 md:py-4 rounded-2xl md:rounded-3xl shadow-[0_20px_45px_rgba(0,33,71,0.3)] border border-white/40 text-center max-w-xl w-full sm:w-auto"
+        >
+          <h1 className="text-xl md:text-3xl font-black text-white leading-tight tracking-tight drop-shadow">
+            Laboratório Municipal de Uarini
+          </h1>
+          <div className="inline-flex items-center justify-center gap-2 mt-1.5 bg-white/10 px-4 py-1 rounded-full border border-white/15">
+            <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+            <p className="text-[9px] md:text-[11px] text-[#4ade80] font-black uppercase tracking-[0.28em]">Análises Clínicas</p>
+            <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+          </div>
+        </div>
+
+        {/* Card 2: Login e Botões */}
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="bg-white/90 rounded-[28px] md:rounded-[36px] shadow-[0_32px_70px_-15px_rgba(0,33,71,0.28)] w-full max-w-md p-6 md:p-9 flex flex-col items-center border border-white backdrop-blur-xl relative cursor-default"
         >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 md:w-20 h-1 md:h-1.5 bg-gray-100 rounded-full"></div>
 
